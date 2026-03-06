@@ -1,12 +1,12 @@
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  background-color: wheat;
-  margin-top: 50px;
+  font-family: "Inter", sans-serif;
+  background-color: #f5f1e8;
+  margin: 0;
+  padding: 0;
 }
 
 header {
@@ -17,16 +17,29 @@ header {
   gap: 20px;
 }
 
-figure {
+section.book-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
   justify-content: center;
+  gap: 50px;
 }
 
-#book-title {
-  font-size: 1.5em;
-  font-weight: bold;
-  margin-top: 10px;
-  text-align: center;
+div.book-row {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  margin-left: 5%;
+}
+
+figure.book-cover {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  border: 1px solid black;
+  width: auto;
+}
+
+div.book-info {
+  padding: 0 0.5rem;
 }

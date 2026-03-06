@@ -5,24 +5,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/styles/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <title>Book Notes by NDGR</title>
 </head>
 
 <body>
   <header>
     <h1>Book Notes by Norman Digma</h1>
-    <figure>
-      <img src="<%= image_URL %>" alt="Book Cover">
-      <figcaption id="book-title">
-        <%= book_title %>
-      </figcaption>
-    </figure>
-    <h2>Author: <%= book_author %>
-    </h2>
-    <h2>Published Year: <%= published_year %>
-    </h2>
-    <h2>Rating: <%=rating%>/5</h2>
   </header>
+  <main>
+    <section class="main-container">
+      <% books.forEach((book)=> { %>
+        <div class="book-row">
+          <figure class="book-cover">
+            <img src="<%= `${API_URL}/isbn/${book.isbn}-M.jpg` %>" alt="Book cover">
+          </figure>
+          <div class="book-info">
+            <h2 id="book-title">
+              <%= book.title %>
+            </h2>
+            <p><strong>Author:</strong>
+              <%= book.author %>
+            </p>
+            <p><strong>Published Year:</strong>
+              <%= book.published_year %>
+            </p>
+            <p><strong>Rating:</strong>
+              <%=book.rating%>/5
+            </p>
+            <p><strong>Review: </strong>
+              <% if (book.review===null) { %>
+                No review yet.
+                <% } else { %>
+                  <%= book.review %>
+                    <% } %>
+            </p>
+          </div>
+        </div>
+        <% }) %>
+    </section>
+  </main>
 </body>
 
 </html>
