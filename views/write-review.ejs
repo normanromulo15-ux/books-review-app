@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<%-include ('partials/header') %>
+
+  <body>
+
+    <h1>Write a Review for the book <span>
+        <%=bookTitle%>
+      </span>
+    </h1>
+    <figure>
+      <img src="<%= book_cover %>" alt="Book Cover">
+    </figure>
+    <%-include ('partials/footer') %>
+  </body>
+
+</html>

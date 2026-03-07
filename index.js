@@ -33,17 +33,43 @@ async function bookData() {
 // GET route to render the home page
 app.get("/", async (req, res) => {
   try {
-    const result = await bookData();
+    const dbResult = await bookData();
 
-    res.render("index", { books: result, API_URL: API_URL });
+    const fetchPromises = dbResult.map(async (book) => {
+      const response = await axios.get(`${API_URL}/isbn/${book.isbn}-M.jpg`, {
+        responseType: "arraybuffer",
+      });
+      const base64Image = Buffer.from(response.data).toString("base64");
+      return `data:image/jpeg;base64,${base64Image}`;
+    });
+
+    const bookCovers = await Promise.all(fetchPromises);
+
+    res.render("index", { books: dbResult, bookCovers: bookCovers });
   } catch (error) {
     res.status(500).send("An error occurred while fetching the book cover.");
-    console.log(error.stack);
+    console.log(error.message);
   }
 });
 
 // POST route to add a review to an existing book
+app.post("/add-review", async (req, res) => {
+  const bookId = req.body.id;
 
+  try {
+    const result = await db.query("SELECT * FROM books_list WHERE id = $1", [
+      bookId,
+    ]);
+    const isbn = result.rows[0].isbn;
+    const bookTitle = result.rows[0].title;
+    const bookCover = `${API_URL}/isbn/${isbn}-M.jpg`;
+
+    res.render("write-review", { book_id: bookId, book_cover: bookCover, bookTitle: bookTitle });
+  } catch (error) {
+    res.status(500).send("An error occurred while adding the review.");
+    console.log(error.stack);
+  }
+});
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);

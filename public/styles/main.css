@@ -1,45 +1,45 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   font-family: "Inter", sans-serif;
   background-color: #f5f1e8;
-  margin: 0;
-  padding: 0;
 }
 
 header {
+  margin-top: 2rem;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
 }
 
-section.book-container {
+section.books-container {
   display: flex;
   flex-direction: column;
+  justify-content: start;
   align-items: start;
+  margin-top: 2rem
+}
+
+div.book-entry {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  column-gap: 1%;
+  margin: 0% 0% 2% 10%;
+}
+
+footer {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 50px;
-}
-
-div.book-row {
-  display: flex;
-  align-items: start;
-  justify-content: start;
-  margin-left: 5%;
-}
-
-figure.book-cover {
-  display: flex;
-  align-items: start;
-  justify-content: start;
-  border: 1px solid black;
-  width: auto;
-}
-
-div.book-info {
-  padding: 0 0.5rem;
+  padding: 0.5rem;
+  background-color: #333;
+  color: #fff;
 }

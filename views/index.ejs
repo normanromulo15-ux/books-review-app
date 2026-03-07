@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/styles/main.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <title>Book Notes by NDGR</title>
-</head>
+<%- include ('partials/header') %>
 
-<body>
-  <header>
-    <h1>Book Notes by Norman Digma</h1>
-  </header>
-  <main>
-    <section class="main-container">
-      <% books.forEach((book)=> { %>
-        <div class="book-row">
-          <figure class="book-cover">
-            <img src="<%= `${API_URL}/isbn/${book.isbn}-M.jpg` %>" alt="Book cover">
-          </figure>
-          <div class="book-info">
-            <h2 id="book-title">
-              <%= book.title %>
-            </h2>
-            <p><strong>Author:</strong>
-              <%= book.author %>
-            </p>
-            <p><strong>Published Year:</strong>
-              <%= book.published_year %>
-            </p>
-            <p><strong>Rating:</strong>
-              <%=book.rating%>/5
-            </p>
-            <p><strong>Review: </strong>
-              <% if (book.review===null) { %>
-                No review yet.
-                <% } else { %>
-                  <%= book.review %>
-                    <% } %>
-            </p>
+  <body>
+    <header>
+      <h1>Book Notes Review Website</h1>
+    </header>
+    <main>
+      <section class="books-container">
+        <% books.forEach((book, index)=> { %>
+          <div class="book-entry">
+            <figure class="book-cover">
+              <img src="<%= bookCovers[index] %>" alt="Book Cover">
+            </figure>
+            <div class="book-details">
+              <h2>
+                <%=book.title%>
+              </h2>
+              <p>Author: <%=book.author%>
+              </p>
+              <p>Published Year: <%=book.published_year%>
+              </p>
+              <p>Review:
+                <% if (book.review===null){ %>
+                  <span class="book-review">No reviews yet.</span>
+                  <%} %>
+                    <%=book.review%>
+              </p>
+              <div class="user-actions">
+                <% if (book.review===null){ %>
+                  <form action="/add-review" method="post">
+                    <input type="hidden" name="id" value="<%=book.id%>">
+                    <button type="submit">Add A Review</button>
+                  </form>
+
+                  <%} %>
+              </div>
+
+            </div>
           </div>
-        </div>
-        <% }) %>
-    </section>
-  </main>
-</body>
+          <%}) %>
+      </section>
+    </main>
+    <%- include ('partials/footer') %>
+  </body>
+
 
 </html>
