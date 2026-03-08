@@ -23,10 +23,13 @@
               <p>Published Year: <%=book.published_year%>
               </p>
               <p>Review:
+              </p>
+              <p class="the-book-review">
                 <% if (book.review===null){ %>
-                  <span class="book-review">No reviews yet.</span>
-                  <%} %>
+                  No reviews yet.
+                  <%} else {%>
                     <%=book.review%>
+                      <% } %>
               </p>
               <div class="user-actions">
                 <% if (book.review===null){ %>
@@ -34,8 +37,16 @@
                     <input type="hidden" name="id" value="<%=book.id%>">
                     <button type="submit">Add A Review</button>
                   </form>
-
-                  <%} %>
+                  <%}else { %>
+                    <form action="/edit-review" method="post">
+                      <input type="hidden" name="id" value="<%= book.id %>">
+                      <button type="submit">Edit Review</button>
+                    </form>
+                    <form action="/delete-review" method="post">
+                      <input type="hidden" name="id" value="<%= book.id %>">
+                      <button type="submit">Delete Review</button>
+                    </form>
+                    <% } %>
               </div>
 
             </div>

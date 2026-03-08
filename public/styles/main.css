@@ -27,12 +27,12 @@ section.books-container {
 }
 
 div.book-entry {
-  width: 100%;
   display: flex;
   justify-content: start;
   align-items: start;
   column-gap: 1%;
-  margin: 0% 0% 2% 10%;
+  margin: 0% 0% 2% 5%;
+  padding-right: 10%;
 }
 
 footer {

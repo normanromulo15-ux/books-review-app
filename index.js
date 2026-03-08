@@ -24,7 +24,7 @@ app.set("view engine", "ejs");
 
 // Function to fetch book data
 async function bookData() {
-  const result = await db.query("SELECT * FROM books_list");
+  const result = await db.query("SELECT * FROM books_list ORDER BY id ASC");
   const data = result.rows;
 
   return data;
@@ -60,17 +60,80 @@ app.post("/add-review", async (req, res) => {
     const result = await db.query("SELECT * FROM books_list WHERE id = $1", [
       bookId,
     ]);
-    const isbn = result.rows[0].isbn;
-    const bookTitle = result.rows[0].title;
+    const bookData = result.rows[0];
+    const isbn = bookData.isbn;
     const bookCover = `${API_URL}/isbn/${isbn}-M.jpg`;
 
-    res.render("write-review", { book_id: bookId, book_cover: bookCover, bookTitle: bookTitle });
+    res.render("write-review", {
+      book_id: bookId,
+      book_cover: bookCover,
+      book_title: bookData.title,
+      book_review: null,
+    });
   } catch (error) {
     res.status(500).send("An error occurred while adding the review.");
     console.log(error.stack);
   }
 });
 
+// POST route to receive the user's review of a book
+app.post("/submit-review", async (req, res) => {
+  const bookId = req.body.id;
+  const bookReview = req.body.reviewContent;
+
+  try {
+    await db.query("UPDATE books_list SET review = $1 WHERE id = $2", [
+      bookReview,
+      bookId,
+    ]);
+    res.redirect("/");
+  } catch (error) {
+    res.status(500).send("An error occurred while adding the review.");
+    console.log(error.stack);
+  }
+});
+
+// POST route to edit the user's existing book review
+app.post("/edit-review", async (req, res) => {
+  const bookId = req.body.id;
+
+  try {
+    const result = await db.query("SELECT * FROM books_list WHERE id = $1", [
+      bookId,
+    ]);
+    const bookData = result.rows[0];
+    const isbn = result.rows[0].isbn;
+    const bookCover = `${API_URL}/isbn/${isbn}-M.jpg`;
+    const bookReview = bookData.review;
+
+    res.render("write-review", {
+      book_title: bookData.title,
+      book_cover: bookCover,
+      book_review: bookReview,
+      book_id: bookData.id,
+    });
+  } catch (error) {
+    res.status(500).send("An error occurred while editing the review.");
+    console.log(error.stack);
+  }
+});
+
+// POST route to delete the review of a specified book
+app.post("/delete-review", async (req, res) => {
+  const bookId = req.body.id;
+
+  try {
+    await db.query("UPDATE books_list SET review = NULL WHERE id = $1", [
+      bookId,
+    ]);
+    res.redirect("/");
+  } catch (error) {
+    res.status(500).send("An error occured while deleting the review.");
+    console.log(error.stack);
+  }
+});
+
+// Starting the server
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
