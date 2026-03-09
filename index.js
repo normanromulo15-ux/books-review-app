@@ -79,13 +79,14 @@ app.post("/add-review", async (req, res) => {
 // POST route to receive the user's review of a book
 app.post("/submit-review", async (req, res) => {
   const bookId = req.body.id;
+  const bookRating = req.body["book-rating"];
   const bookReview = req.body.reviewContent;
 
   try {
-    await db.query("UPDATE books_list SET review = $1 WHERE id = $2", [
-      bookReview,
-      bookId,
-    ]);
+    await db.query(
+      "UPDATE books_list SET review = $1, rating = $2 WHERE id = $3",
+      [bookReview, bookRating, bookId],
+    );
     res.redirect("/");
   } catch (error) {
     res.status(500).send("An error occurred while adding the review.");
