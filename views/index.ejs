@@ -6,7 +6,17 @@
   <body>
     <header>
       <h1>Book Notes Review Website</h1>
+      <h2>You can sort the books by rating, title, or recency.</h2>
     </header>
+    <nav>
+      <h3 id="sort-title">Sort by:</h3>
+      <div class="sort-category">
+        <a href="/?sort=title" class="sortable-column">Title</a>
+        <a href="/?sort=rating" class="sortable-column">Rating</a>
+        <a href="/?sort=published_year" class="sortable-column">Recency</a>
+      </div>
+
+    </nav>
     <main>
       <section class="books-container">
         <% books.forEach((book, index)=> { %>
@@ -25,13 +35,13 @@
               <p>Review:
               </p>
               <p class="the-book-review">
-                <% if (book.review === null){ %>
+                <% if (book.review===null){ %>
                   No reviews yet.
                   <%} else {%>
                     <%=book.review%>
                       <% } %>
               </p>
-              <%if (book.rating !== null) { %>
+              <%if (book.rating !==null) { %>
                 <p class="book-rating">Rating:
                   <span class="the-book-rating">
                     <%= book.rating %>/5
@@ -40,7 +50,7 @@
                 <%}%>
 
                   <div class="user-actions">
-                    <% if (book.review === null){ %>
+                    <% if (book.review===null){ %>
                       <form action="/add-review" method="post">
                         <input type="hidden" name="id" value="<%=book.id%>">
                         <button type="submit">Add A Review</button>
@@ -63,6 +73,9 @@
       </section>
     </main>
     <%- include ('partials/footer') %>
+
+      <script src="/js/script1.js">
+      </script>
   </body>
 
 

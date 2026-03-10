@@ -22,18 +22,29 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 app.set("view engine", "ejs");
 
-// Function to fetch book data
-async function bookData() {
-  const result = await db.query("SELECT * FROM books_list ORDER BY id ASC");
-  const data = result.rows;
+// Function to fetch book data by category
+async function bookData(sortColumn) {
+  const columns = ["title", "rating", "published_year"];
 
-  return data;
+  let category = "id";
+
+  if (columns.includes(sortColumn)) {
+    category = sortColumn;
+  } 
+
+  const result = await db.query(
+    `SELECT * FROM books_list ORDER BY ${category} ASC`,
+  );
+
+  return result.rows;
 }
 
 // GET route to render the home page
 app.get("/", async (req, res) => {
+  const sort = req.query.sort || "id";
+
   try {
-    const dbResult = await bookData();
+    const dbResult = await bookData(sort);
 
     const fetchPromises = dbResult.map(async (book) => {
       const response = await axios.get(`${API_URL}/isbn/${book.isbn}-M.jpg`, {
