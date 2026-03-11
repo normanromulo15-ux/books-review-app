@@ -21,7 +21,7 @@
         <% books.forEach((book, index)=> { %>
           <div class="book-entry">
             <figure class="book-cover">
-              <img src="<%= bookCovers[index] %>" alt="Book Cover">
+              <img class="cover" src="<%= bookCovers[index] %>" alt="Book Cover">
             </figure>
             <div class="book-details">
               <h2>
@@ -52,16 +52,16 @@
                     <% if (book.review===null){ %>
                       <form action="/add-review" method="post">
                         <input type="hidden" name="id" value="<%=book.id%>">
-                        <button type="submit">Add A Review</button>
+                        <button class="user-action" id="add-button" type="submit">Add A Review</button>
                       </form>
                       <%}else { %>
                         <form action="/edit-review" method="post">
                           <input type="hidden" name="id" value="<%= book.id %>">
-                          <button type="submit">Edit Review</button>
+                          <button class="user-action" id="edit-button" type="submit">Edit Review</button>
                         </form>
                         <form action="/delete-review" method="post">
                           <input type="hidden" name="id" value="<%= book.id %>">
-                          <button type="submit">Delete Review</button>
+                          <button class="user-action" id="delete-button" type="submit">Delete Review</button>
                         </form>
                         <% } %>
                   </div>
