@@ -3,25 +3,31 @@
 <%-include ('partials/header') %>
 
   <body>
+    <% if(book_review===null && book_rating===null){ %>
+      <h1>Write a Review for the book: <span>
+          <%=book_title%>
+        </span>
+      </h1>
+      <%}else { %>
+        <h1>Update Your Review for the book: <span>
+            <%=book_title%>
+          </span>
+        </h1>
+        <%}%>
+          <figure>
+            <img src="<%= book_cover %>" alt="Book Cover" id="book-cover-for-review">
+          </figure>
+          <form action="/submit-review" method="post">
+            <input type="hidden" name="id" value="<%= book_id %>" />
+            <textarea class="review-area" name="reviewContent" placeholder="Write your review here..."
+              wrap="soft"><%= book_review %></textarea>
+            <label for="book-rating">Rating: </label>
+            <input id="book-rating" name="book-rating" type="number" min="1" max="5" value="<%=book_rating%>">
+            <button type="submit">Ok</button>
+          </form>
 
-    <h1>Write a Review for the book: <span>
-        <%=book_title%>
-      </span>
-    </h1>
-    <figure>
-      <img src="<%= book_cover %>" alt="Book Cover" id="book-cover-for-review">
-    </figure>
-    <form action="/submit-review" method="post">
-      <input type="hidden" name="id" value="<%= book_id %>" />
-      <textarea class="review-area" name="reviewContent" placeholder="Write your review here..."
-        wrap="soft"><%= book_review %></textarea>
-      <label for="book-rating">Rating: </label>
-      <input id="book-rating" name="book-rating" type="number" min="1" max="5">
-      <button type="submit">Ok</button>
-    </form>
 
-
-    <%-include ('partials/footer') %>
+          <%-include ('partials/footer') %>
   </body>
 
 </html>

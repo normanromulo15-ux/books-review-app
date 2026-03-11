@@ -27,13 +27,18 @@ async function bookData(sortColumn) {
   const columns = ["title", "rating", "published_year"];
 
   let category = "id";
+  let order = "ASC";
 
   if (columns.includes(sortColumn)) {
     category = sortColumn;
-  } 
+  }
+
+  if (category === "rating" || category === "published_year") {
+    order = "DESC";
+  }
 
   const result = await db.query(
-    `SELECT * FROM books_list ORDER BY ${category} ASC`,
+    `SELECT * FROM books_list ORDER BY ${category} ${order}`,
   );
 
   return result.rows;
@@ -80,6 +85,7 @@ app.post("/add-review", async (req, res) => {
       book_cover: bookCover,
       book_title: bookData.title,
       book_review: null,
+      book_rating: null
     });
   } catch (error) {
     res.status(500).send("An error occurred while adding the review.");
@@ -119,6 +125,7 @@ app.post("/edit-review", async (req, res) => {
     const bookReview = bookData.review;
 
     res.render("write-review", {
+      book_rating: bookData.rating,
       book_title: bookData.title,
       book_cover: bookCover,
       book_review: bookReview,
