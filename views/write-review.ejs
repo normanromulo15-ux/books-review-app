@@ -2,32 +2,40 @@
 <html lang="en">
 <%-include ('partials/header') %>
 
-  <body>
-    <% if(book_review===null && book_rating===null){ %>
-      <h1>Write a Review for the book: <span>
-          <%=book_title%>
-        </span>
-      </h1>
-      <%}else { %>
-        <h1>Update Your Review for the book: <span>
+  <body class="write-review-page">
+    <header>
+      <% if(book_review===null && book_rating===null){ %>
+        <h1 class="write-review-title">Write a Review for the book: <span>
             <%=book_title%>
           </span>
         </h1>
-        <%}%>
-          <figure>
-            <img src="<%= book_cover %>" alt="Book Cover" id="book-cover-for-review">
-          </figure>
-          <form action="/submit-review" method="post">
-            <input type="hidden" name="id" value="<%= book_id %>" />
-            <textarea class="review-area" name="reviewContent" placeholder="Write your review here..."
-              wrap="soft"><%= book_review %></textarea>
-            <label for="book-rating">Rating: </label>
-            <input id="book-rating" name="book-rating" type="number" min="1" max="5" value="<%=book_rating%>">
-            <button type="submit">Ok</button>
-          </form>
+        <%}else { %>
+          <h1 class="write-review-title">Update Your Review for the book: <span>
+              <%=book_title%>
+            </span>
+          </h1>
+          <%}%>
+    </header>
+    <main class="review-contents">
+      <figure>
+        <img src="<%= book_cover %>" alt="Book Cover" id="book-cover-for-review">
+      </figure>
+      <form action="/submit-review" method="post" id="write-review-actions">
+        <input type="hidden" name="id" value="<%= book_id %>" />
+        <textarea class="review-area" name="reviewContent" placeholder="Write your review here..."
+          wrap="soft"><%= book_review %></textarea>
+        <div class="rating-area">
+          <label for="book-rating">Rating (1 to 5): </label>
+          <input id="book-rating" name="book-rating" type="number" min="1" max="5" value="<%=book_rating%>">
+        </div>
+
+        <button class="user-action" id="submit-button" type="submit">Submit Review</button>
+      </form>
+
+    </main>
 
 
-          <%-include ('partials/footer') %>
+    <%-include ('partials/footer') %>
   </body>
 
 </html>
